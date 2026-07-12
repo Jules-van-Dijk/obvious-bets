@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #060708;
+    color: #edeef0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+  }
+
+  /* All numeric readouts use the mono "trading terminal" font. */
+  .num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Subtle desktop backdrop so the phone frame reads as a device on a laptop. */
+.app-backdrop {
+  background:
+    radial-gradient(900px 600px at 50% -10%, rgba(61, 255, 176, 0.06), transparent 60%),
+    radial-gradient(700px 500px at 80% 110%, rgba(255, 77, 109, 0.05), transparent 60%),
+    #060708;
+}
